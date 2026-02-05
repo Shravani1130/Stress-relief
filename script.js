@@ -262,6 +262,51 @@ saveJournalBtn.addEventListener('click', () => {
     text: journalText.value,
     timestamp: new Date().toISOString()
   };
+  // 1️⃣ Initialize Supabase
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm";
+
+const supabaseUrl = "https://uccxiarheydqesrynssq.supabase.co";
+const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVjY3hpYXJoZXlkcWVzcnluc3NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzAyMDUxNjQsImV4cCI6MjA4NTc4MTE2NH0.rJsZX-nynHly8zughkeLPAwto6T4bxkTt_DyCekIwB0";
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+// 2️⃣ INSERT journal entry (FIXED – no user_id)
+async function saveJournal(mood, entry) {
+  const { error } = await supabase
+    .from("journal_entries")
+    .insert([
+      {
+        mood: mood,
+        entry: entry
+      }
+    ]);
+
+  if (error) {
+    console.error("Save failed:", error.message);
+    alert("Failed to save journal");
+  } else {
+    alert("Your journal entry has been saved! 🙏");
+  }
+}
+
+// 3️⃣ FETCH journal entries
+async function getJournals() {
+  const { data, error } = await supabase
+    .from("journal_entries")
+    .select("id, mood, entry, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Fetch failed:", error.message);
+    return [];
+  }
+
+  return data;
+}
+
+// 4️⃣ Example usage
+// saveJournal("Calm", "Feeling peaceful today");
+// getJournals().then(entries => console.log(entries));
+
   
   // Save to localStorage
   const entries = JSON.parse(localStorage.getItem('journalEntries') || '[]');
@@ -296,4 +341,5 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Initialize UI
 updateBreathingUI();
+
 updateAffirmationUI();
