@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stress relief - Mental Wellness </title>
+  <meta name="description" content="Your daily companion for stress relief and mental wellness. Breathing exercises, yoga poses, relaxing music, and positive affirmations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+ <!-- LOGIN / SIGNUP SECTION -->
+  <section class="container">
+    <h2>User Login</h2>
+
+    <input type="email" id="email" placeholder="Enter Email" required />
+    <br><br>
+
+    <input type="password" id="password" placeholder="Enter Password" required />
+    <br><br>
+
+    <button onclick="signup()">Sign Up</button>
+    <button onclick="login()">Login</button>
+  </section>
+  
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        <span>Serenity</span>
+      </a>
+      
+      <div class="nav-links" id="navLinks">
+        <a href="#breathe">Breathe</a>
+        <a href="#yoga">Yoga</a>
+        <a href="#music">Music</a>
+        <a href="#affirmations">Affirmations</a>
+        <a href="#journal">Journal</a>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <svg class="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg class="close-icon hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    
+    <div class="mobile-nav hidden" id="mobileNav">
+      <a href="#breathe">Breathe</a>
+      <a href="#yoga">Yoga</a>
+      <a href="#music">Music</a>
+      <a href="#affirmations">Affirmations</a>
+      <a href="#journal">Journal</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="container hero-content">
+      <p class="hero-subtitle">Welcome to Your Sanctuary</p>
+      <h1 class="hero-title">
+        Find Your Inner
+        <span class="gradient-text">Peace & Calm</span>
+      </h1>
+      <p class="hero-description">
+        Take a moment to breathe, stretch, and reconnect with yourself. 
+        Your journey to mental wellness starts here.
+      </p>
+      <a href="#breathe" class="btn btn-primary">
+        Begin Your Journey
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </div>
+    
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Breathing Exercise Section -->
+  <section id="breathe" class="section breathing-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Breathing Exercise</h2>
+        <p class="section-description">
+          Follow the circle and let your breath guide you to calmness. 
+          The 4-4-4-2 technique helps reduce stress instantly.
+        </p>
+      </div>
+      
+      <div class="breathing-container">
+        <div class="breathing-circles" id="breathingCircles">
+          <div class="breathing-circle outer">
+            <div class="breathing-circle middle">
+              <div class="breathing-circle inner">
+                <div class="breathing-text">
+                  <span class="countdown" id="countdown">4</span>
+                  <span class="phase" id="phase">Breathe In</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="breathing-ring"></div>
+        </div>
+        
+        <div class="breathing-controls">
+          <button class="btn btn-primary" id="startBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            Start
+          </button>
+          <button class="btn btn-secondary" id="resetBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reset
+          </button>
+        </div>
+        
+        <p class="cycle-counter">Completed cycles: <span id="cycleCount">0</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Yoga Poses Section -->
+  <section id="yoga" class="section yoga-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Mind & Body</span>
+        </div>
+        <h2 class="section-title">Yoga Poses for Relaxation</h2>
+        <p class="section-description">
+          Practice these gentle poses to release tension and find your center.
+        </p>
+      </div>
+      
+      <div class="yoga-grid">
+        <div class="yoga-card">
+          <div class="yoga-image" style="background: linear-gradient(135deg, #a8d5ba 0%, #7bb899 100%);">
+            <div class="yoga-overlay"></div>
+            <div class="yoga-icon">🧘</div>
+          </div>
+          <div class="yoga-content">
+            <h3>Mountain Pose</h3>
+            <p class="sanskrit">Tadasana</p>
+            <p class="benefit">Improves posture, balance, and calm focus</p>
+          </div>
+        </div>
+        
+        <div class="yoga-card">
+          <div class="yoga-image" style="background: linear-gradient(135deg, #f5d6ba 0%, #e8c4a0 100%);">
+            <div class="yoga-overlay"></div>
+            <div class="yoga-icon">🙏</div>
+          </div>
+          <div class="yoga-content">
+            <h3>Child's Pose</h3>
+            <p class="sanskrit">Balasana</p>
+            <p class="benefit">Relieves stress and gently stretches the back</p>
+          </div>
+        </div>
+        
+        <div class="yoga-card">
+          <div class="yoga-image" style="background: linear-gradient(135deg, #b8d4e8 0%, #94bdd6 100%);">
+            <div class="yoga-overlay"></div>
+            <div class="yoga-icon">🐕</div>
+          </div>
+          <div class="yoga-content">
+            <h3>Downward Dog</h3>
+            <p class="sanskrit">Adho Mukha Svanasana</p>
+            <p class="benefit">Energizes the body and calms the mind</p>
+          </div>
+        </div>
+        
+        <div class="yoga-card">
+          <div class="yoga-image" style="background: linear-gradient(135deg, #e8b8c4 0%, #d6949f 100%);">
+            <div class="yoga-overlay"></div>
+            <div class="yoga-icon">⚔️</div>
+          </div>
+          <div class="yoga-content">
+            <h3>Warrior I</h3>
+            <p class="sanskrit">Virabhadrasana I</p>
+            <p class="benefit">Builds strength and confidence</p>
+          </div>
+        </div>
+        
+        <div class="yoga-card">
+          <div class="yoga-image" style="background: linear-gradient(135deg, #c4e8b8 0%, #a0d694 100%);">
+            <div class="yoga-overlay"></div>
+            <div class="yoga-icon">🌳</div>
+          </div>
+          <div class="yoga-content">
+            <h3>Tree Pose</h3>
+            <p class="sanskrit">Vrksasana</p>
+            <p class="benefit">Improves balance and concentration</p>
+          </div>
+        </div>
+        
+        <div class="yoga-card">
+          <div class="yoga-image" style="background: linear-gradient(135deg, #d4b8e8 0%, #bd94d6 100%);">
+            <div class="yoga-overlay"></div>
+            <div class="yoga-icon">😌</div>
+          </div>
+          <div class="yoga-content">
+            <h3>Corpse Pose</h3>
+            <p class="sanskrit">Savasana</p>
+            <p class="benefit">Deep relaxation and stress relief</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Music Section -->
+  <!-- Spotify -->
+<section class="container">
+  <h2>🎵 Relaxing Music</h2>
+  <iframe 
+    src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M"
+    width="100%" 
+    height="380"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+</section>
+
+  <!-- Affirmations Section -->
+  <section id="affirmations" class="section affirmations-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+          <span>Daily Inspiration</span>
+        </div>
+        <h2 class="section-title">Positive Affirmations</h2>
+        <p class="section-description">
+          Speak kindness to yourself. These affirmations can help shift your mindset.
+        </p>
+      </div>
+      
+      <div class="affirmation-card">
+        <div class="affirmation-gradient"></div>
+        <p class="affirmation-text" id="affirmationText">"I am worthy of love and kindness."</p>
+        
+        <div class="affirmation-controls">
+          <button class="btn-icon" id="favoriteBtn" aria-label="Add to favorites">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <button class="btn btn-primary" id="nextAffirmationBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            Next Affirmation
+          </button>
+        </div>
+        
+        <div class="affirmation-dots" id="affirmationDots"></div>
+      </div>
+      
+      <p class="favorites-count hidden" id="favoritesCount">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        <span id="favoritesNumber">0</span> favorites saved
+      </p>
+    </div>
+  </section>
+
+  <!-- Journal Section -->
+  <section id="journal" class="section journal-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+          <span>Express Yourself</span>
+        </div>
+        <h2 class="section-title">Feelings Journal</h2>
+        <p class="section-description">
+          Take a moment to check in with yourself. How are you feeling today?
+        </p>
+      </div>
+      
+      <div class="journal-card">
+        <div class="mood-selector">
+          <p class="mood-label">Select your current mood:</p>
+          <div class="mood-options" id="moodOptions">
+            <button class="mood-btn" data-mood="calm" data-emoji="😌">
+              <span class="mood-emoji">😌</span>
+              <span class="mood-name">Calm</span>
+            </button>
+            <button class="mood-btn" data-mood="happy" data-emoji="😊">
+              <span class="mood-emoji">😊</span>
+              <span class="mood-name">Happy</span>
+            </button>
+            <button class="mood-btn" data-mood="anxious" data-emoji="😰">
+              <span class="mood-emoji">😰</span>
+              <span class="mood-name">Anxious</span>
+            </button>
+            <button class="mood-btn" data-mood="sad" data-emoji="😢">
+              <span class="mood-emoji">😢</span>
+              <span class="mood-name">Sad</span>
+            </button>
+            <button class="mood-btn" data-mood="grateful" data-emoji="🙏">
+              <span class="mood-emoji">🙏</span>
+              <span class="mood-name">Grateful</span>
+            </button>
+            <button class="mood-btn" data-mood="tired" data-emoji="😴">
+              <span class="mood-emoji">😴</span>
+              <span class="mood-name">Tired</span>
+            </button>
+          </div>
+        </div>
+        
+        <div class="journal-input">
+          <label for="journalText">What's on your mind?</label>
+          <textarea 
+            id="journalText" 
+            placeholder="Write freely about your thoughts and feelings. This is your safe space to express yourself..."
+            rows="6"
+          ></textarea>
+        </div>
+        
+        <div class="journal-footer">
+          <p class="char-count"><span id="charCount">0</span>/500 characters</p>
+          <button class="btn btn-primary" id="saveJournalBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save Entry
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          <span>Serenity</span>
+        </div>
+        
+        <p class="footer-description">
+          Your daily companion for stress relief and mental wellness. 
+          Remember to take care of yourself.
+        </p>
+        
+        <div class="footer-links">
+          <a href="#breathe">Breathe</a>
+          <a href="#yoga">Yoga</a>
+          <a href="#music">Music</a>
+          <a href="#affirmations">Affirmations</a>
+          <a href="#journal">Journal</a>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>Made with <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heart-icon"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> for your peace of mind</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ <!-- ================= SCRIPTS (ORDER IS IMPORTANT) ================= -->
+
+  <!-- 1️⃣ Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 2️⃣ Authentication Logic -->
+  <script src="auth.js"></script>
+
+  <!-- 3️⃣ Optional Custom JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
+</body>
+</html>
+
+
+</body>
+
+</html>
