@@ -12,19 +12,7 @@
 
 </head>
 <body>
- <!-- LOGIN / SIGNUP SECTION -->
-  <section class="container">
-    <h2>User Login</h2>
-
-    <input type="email" id="email" placeholder="Enter Email" required />
-    <br><br>
-
-    <input type="password" id="password" placeholder="Enter Password" required />
-    <br><br>
-
-    <button onclick="signup()">Sign Up</button>
-    <button onclick="login()">Login</button>
-  </section>
+ 
   
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
@@ -334,6 +322,29 @@
       </div>
     </div>
   </section>
+  <!-- LOGIN / SIGNUP SECTION -->
+  <section class="container">
+    <h2>User Login</h2>
+
+    <input type="email" id="email" placeholder="Enter Email" required />
+    <br><br>
+
+    <input type="password" id="password" placeholder="Enter Password" required />
+    <br><br>
+
+    <button onclick="signup()">Sign Up</button>
+    <button onclick="login()">Login</button>
+  </section>
+  <!-- ================= SCRIPTS (ORDER IS IMPORTANT) ================= -->
+
+  <!-- 1️⃣ Supabase Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 2️⃣ Authentication Logic -->
+  <script src="auth.js"></script>
+
+  <!-- 3️⃣ Optional Custom JS -->
+  <script src="script.js"></script>
 
   <!-- Footer -->
   <footer class="footer">
@@ -364,16 +375,6 @@
     </div>
   </footer>
 
- <!-- ================= SCRIPTS (ORDER IS IMPORTANT) ================= -->
-
-  <!-- 1️⃣ Supabase Library -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- 2️⃣ Authentication Logic -->
-  <script src="auth.js"></script>
-
-  <!-- 3️⃣ Optional Custom JS -->
-  <script src="script.js"></script>
 
 </body>
 </html>
